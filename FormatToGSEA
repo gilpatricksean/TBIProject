@@ -1,0 +1,26 @@
+import pandas as pd
+
+contvauphos = pd.read_csv('/Users/sgilpatrick13/Projects/TBI GSEA/1.deglist/ShamvsCCIcontrol/ShamvsCCIcontrol_deg.csv',
+                            usecols=['C1', 'C2', 'C3', 'S1', 'S2', 'S3',
+                                     'gene_name'])
+
+
+gene = contvauphos['gene_name'].tolist()
+c1 = contvauphos['C1'].tolist()
+c2 = contvauphos['C2'].tolist()
+c3 = contvauphos['C3'].tolist()
+a1 = contvauphos['S1'].tolist()
+a2 = contvauphos['S2'].tolist()
+a3 = contvauphos['S3'].tolist()
+
+new_df = pd.DataFrame({
+    'Gene': gene,
+    'C1': c1,
+    'C2': c2,
+    'C3': c3,
+    'S1': a1,
+    'S2': a2,
+    'S3': a3
+})
+new_df.to_csv('/Users/sgilpatrick13/Projects/TBI GSEA/1.deglist/ShamvsCCIcontrol/ShamvsCCIcontrol_deg_formatted.txt',
+               sep='\t', index=False)
